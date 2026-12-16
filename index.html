@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Lamp</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    transition: 0.5s;
+}
+
+.lamp {
+    position: relative;
+    width: 180px;
+    height: 130px;
+    background: #171717;
+    border-radius: 90px 90px 25px 25px;
+    border: 2px solid #333;
+    box-shadow: 0 0 15px #222;
+    transition: 0.5s;
+}
+
+.lamp::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 100px;
+    background: #555;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lamp::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 30px;
+    background: #333;
+    bottom: -10px;
+    left: -22px;
+    border-radius: 50%;
+}
+
+.light {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: transparent;
+    transition: 0.5s;
+}
+
+body.on {
+    background: #20152c;
+}
+
+body.on .lamp {
+    background: #e5baff;
+    border-color: #d99aff;
+    box-shadow:
+        0 0 30px #c45aff,
+        0 0 90px #a020f0,
+        0 0 180px #a020f0;
+}
+
+body.on .lamp .light {
+    background: #fff;
+    opacity: 0.3;
+}
+
+h2 {
+    color: white;
+    margin-top: 100px;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+}
+
+button {
+    padding: 15px 45px;
+    border-radius: 30px;
+    border: 1px solid #a020f0;
+    background: #a020f0;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #a020f077;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="lamp">
+    <div class="light"></div>
+</div>
+
+<h2 id="status">LIGHT OFF</h2>
+
+<button onclick="toggleLight()" id="btn">
+    TURN ON
+</button>
+
+<script>
+let isOn = false;
+
+function toggleLight() {
+    isOn = !isOn;
+
+    document.body.classList.toggle("on", isOn);
+
+    document.getElementById("status").textContent =
+        isOn ? "LIGHT ON" : "LIGHT OFF";
+
+    document.getElementById("btn").textContent =
+        isOn ? "TURN OFF" : "TURN ON";
+}
+</script>
+
+</body>
+</html>
